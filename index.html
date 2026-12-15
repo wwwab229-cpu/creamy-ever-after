@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-PK" class="scroll-smooth">
 <head>
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6HMHL2V10Q"></script>
@@ -409,6 +409,20 @@
         "name": "Creamy Ever After",
         "inLanguage": "en-PK",
         "publisher": {"@id": "https://creamy-ever-after.vercel.app/#organization"}
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://creamy-ever-after.vercel.app/#webpage",
+        "url": "https://creamy-ever-after.vercel.app/",
+        "name": "Custom Cakes, Cupcakes & Brownies in Karachi | Creamy Ever After",
+        "description": "Discover homemade cakes, cupcakes, brownies and custom sweet gifts from Creamy Ever After, a Karachi-based bakery. Share your idea and enquire on WhatsApp.",
+        "inLanguage": "en-PK",
+        "isPartOf": {"@id": "https://creamy-ever-after.vercel.app/#website"},
+        "about": {"@id": "https://creamy-ever-after.vercel.app/#organization"},
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://creamy-ever-after.vercel.app/assets/images/hero/FB_IMG_1795695469772.jpg"
+        }
       }
     ]
   }
@@ -669,6 +683,14 @@
     const WHATSAPP_NUMBER = '923452369709';
 
     function openWhatsApp(message) {
+      // Record contact intent without treating it as a confirmed order.
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'whatsapp_click', {
+          event_category: 'contact',
+          event_label: 'WhatsApp order enquiry',
+          transport_type: 'beacon'
+        });
+      }
       const number = WHATSAPP_NUMBER.replace(/\D/g, '');
       if (!number) {
         const note = document.getElementById('contact-note');
