@@ -391,6 +391,34 @@
     .floating-card.scroll-motion{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.25,1),box-shadow .38s ease}
     @media(prefers-reduced-motion:reduce){.scroll-motion,.floating-card.scroll-motion{transition:none!important;will-change:auto}html.scroll-motion-ready .scroll-motion:not(.scroll-motion-visible){opacity:1!important;transform:none!important}}
 
+    /* 16-photo gift gallery: cute, airy and fully scoped to this section. */
+    #gift-package-gallery .gift-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,17px)}
+    #gift-package-gallery .gift-gallery-tile{display:block;width:100%;padding:0;text-align:left;cursor:zoom-in;border-radius:18px;background:#FFFEFC}
+    #gift-package-gallery .gift-package-photo{aspect-ratio:1/1;padding:0;background:linear-gradient(145deg,#F8E9E7,#F2EAF4 58%,#FBF2E7)}
+    #gift-package-gallery .gift-package-photo:before{width:34px;left:calc(50% - 17px);opacity:.65}
+    #gift-package-gallery .gift-package-photo:after{inset:7px;border-radius:12px}
+    #gift-package-gallery .gift-gallery-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease,transform .55s cubic-bezier(.2,.7,.25,1)}
+    #gift-package-gallery .gift-gallery-photo.is-loaded{opacity:1}
+    #gift-package-gallery .gift-gallery-tile:hover .gift-gallery-photo{transform:scale(1.045)}
+    #gift-package-gallery .gift-photo-placeholder{gap:6px;padding:12px;border:0;background:rgba(255,255,255,.42)}
+    #gift-package-gallery .gift-photo-placeholder svg{width:23px;height:23px}
+    #gift-package-gallery .gift-photo-placeholder span{font-size:8px;letter-spacing:.14em}
+    #gift-package-gallery .gift-photo-placeholder small{font-size:9px;color:#9A7B7E}
+    #gift-package-gallery .gift-card-corner{right:13px;top:13px;width:28px;height:28px;opacity:.92}
+    #gift-package-gallery .gift-photo-number{position:absolute;z-index:3;left:14px;bottom:13px;padding:5px 8px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,252,249,.82);color:#8C5966;font-size:8px;font-weight:900;letter-spacing:.1em;backdrop-filter:blur(8px)}
+    #gift-package-gallery .gift-gallery-count{flex:0 0 auto;color:#A45B55;font-size:9px;font-weight:900;letter-spacing:.13em}
+    .gift-lightbox{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);padding:24px;background:rgba(34,22,28,.94);backdrop-filter:blur(10px)}
+    .gift-lightbox[hidden]{display:none}
+    .gift-lightbox-figure{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:min(78vw,900px);max-height:88vh;margin:0}
+    .gift-lightbox-figure img{display:block;max-width:100%;max-height:78vh;object-fit:contain;border:1px solid rgba(255,255,255,.2);border-radius:13px;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+    .gift-lightbox-figure figcaption{color:#FFF8F3;font-size:11px;letter-spacing:.1em}
+    .gift-lightbox-close,.gift-lightbox-nav{display:grid;place-items:center;flex:0 0 auto;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.12);color:white;transition:background .2s ease}
+    .gift-lightbox-close:hover,.gift-lightbox-nav:hover{background:rgba(255,255,255,.25)}
+    .gift-lightbox-close{position:absolute;top:20px;right:20px}
+    .gift-lightbox-close svg,.gift-lightbox-nav svg{width:20px;height:20px}
+    @media(max-width:767px){#gift-package-gallery .gift-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gift-package-gallery .gift-package-photo{aspect-ratio:1/1}#gift-package-gallery .gift-package-card{border-radius:15px}#gift-package-gallery .gift-photo-number{left:10px;bottom:10px}.gift-lightbox{gap:6px;padding:14px}.gift-lightbox-figure{max-width:calc(100vw - 104px)}.gift-lightbox-nav,.gift-lightbox-close{width:36px;height:36px}.gift-lightbox-close{top:12px;right:12px}.gift-lightbox-figure img{max-height:72vh}}
+    @media(prefers-reduced-motion:reduce){#gift-package-gallery .gift-gallery-photo,.gift-lightbox-close,.gift-lightbox-nav{transition:none}}
+
     /* Gift gallery: a more celebratory editorial treatment, retaining the site's cream and plum identity. */
     #gift-package-gallery{position:relative;isolation:isolate;padding:clamp(18px,3vw,34px);border:1px solid #E8D9CF;border-radius:30px;background:radial-gradient(ellipse at 8% 0%,rgba(245,215,211,.58),transparent 42%),radial-gradient(ellipse at 100% 95%,rgba(232,220,242,.58),transparent 38%),linear-gradient(145deg,#FFFCF8 0%,#F8F0EA 55%,#FCF8F2 100%);box-shadow:0 18px 50px rgba(61,36,25,.07);overflow:hidden}
     #gift-package-gallery:before{content:"";position:absolute;inset:9px;border:1px solid rgba(183,139,126,.22);border-radius:23px;pointer-events:none;z-index:-1}
@@ -688,11 +716,148 @@
         <p class="max-w-md text-sm leading-relaxed text-espresso-800/75">Explore our gift-package ideas. Tell us what you have in mind, choose your additions and we’ll prepare a beautifully presented gift, ready for delivery.</p>
       </div>
       <div class="gift-gallery-ribbon"><i data-lucide="gift" aria-hidden="true"></i><span>MADE TO MAKE SOMEONE SMILE</span><i data-lucide="heart" aria-hidden="true"></i></div>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Gift package photo gallery">
-        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Celebration gift package photo to be added"><span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>YOUR GIFT PHOTO</span></span><span class="gift-card-corner"><i data-lucide="sparkles"></i></span></div><div class="gift-card-copy"><span class="gift-package-number">01 / FOR THE BIG MOMENTS</span><h3>Celebration Gifts</h3><p>Thoughtful surprises for special days.</p></div></article>
-        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Personalized gift package photo to be added"><span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>YOUR GIFT PHOTO</span></span><span class="gift-card-corner"><i data-lucide="heart"></i></span></div><div class="gift-card-copy"><span class="gift-package-number">02 / MADE PERSONAL</span><h3>Personalized Packages</h3><p>Your choices, beautifully brought together.</p></div></article>
-        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Sweet gift box photo to be added"><span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>YOUR GIFT PHOTO</span></span><span class="gift-card-corner"><i data-lucide="cake-slice"></i></span></div><div class="gift-card-copy"><span class="gift-package-number">03 / A SWEET SURPRISE</span><h3>Sweet Gift Boxes</h3><p>A lovely mix of treats and little delights.</p></div></article>
-        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Custom made gift package photo to be added"><span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>YOUR GIFT PHOTO</span></span><span class="gift-card-corner"><i data-lucide="package"></i></span></div><div class="gift-card-copy"><span class="gift-package-number">04 / YOUR WAY</span><h3>Made-to-Order Gifts</h3><p>Built around the details you choose.</p></div></article>
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-xs text-[#806C65]">A closer look at our gift ideas — select any photo to view it larger.</p>
+        <span class="gift-gallery-count">16 PHOTOS</span>
+      </div>
+      <div class="gift-gallery-grid" aria-label="16-photo gift package gallery">
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="0" data-gift-src="assets/images/gift-gallery/gift-01.webp" aria-label="Open gift gallery photo 01">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-01.webp" alt="Creamy Ever After gift package 01" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 01</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">01</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="1" data-gift-src="assets/images/gift-gallery/gift-02.webp" aria-label="Open gift gallery photo 02">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-02.webp" alt="Creamy Ever After gift package 02" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 02</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">02</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="2" data-gift-src="assets/images/gift-gallery/gift-03.webp" aria-label="Open gift gallery photo 03">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-03.webp" alt="Creamy Ever After gift package 03" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 03</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">03</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="3" data-gift-src="assets/images/gift-gallery/gift-04.webp" aria-label="Open gift gallery photo 04">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-04.webp" alt="Creamy Ever After gift package 04" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 04</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">04</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="4" data-gift-src="assets/images/gift-gallery/gift-05.webp" aria-label="Open gift gallery photo 05">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-05.webp" alt="Creamy Ever After gift package 05" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 05</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">05</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="5" data-gift-src="assets/images/gift-gallery/gift-06.webp" aria-label="Open gift gallery photo 06">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-06.webp" alt="Creamy Ever After gift package 06" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 06</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">06</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="6" data-gift-src="assets/images/gift-gallery/gift-07.webp" aria-label="Open gift gallery photo 07">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-07.webp" alt="Creamy Ever After gift package 07" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 07</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">07</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="7" data-gift-src="assets/images/gift-gallery/gift-08.webp" aria-label="Open gift gallery photo 08">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-08.webp" alt="Creamy Ever After gift package 08" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 08</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">08</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="8" data-gift-src="assets/images/gift-gallery/gift-09.webp" aria-label="Open gift gallery photo 09">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-09.webp" alt="Creamy Ever After gift package 09" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 09</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">09</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="9" data-gift-src="assets/images/gift-gallery/gift-10.webp" aria-label="Open gift gallery photo 10">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-10.webp" alt="Creamy Ever After gift package 10" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 10</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">10</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="10" data-gift-src="assets/images/gift-gallery/gift-11.webp" aria-label="Open gift gallery photo 11">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-11.webp" alt="Creamy Ever After gift package 11" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 11</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">11</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="11" data-gift-src="assets/images/gift-gallery/gift-12.webp" aria-label="Open gift gallery photo 12">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-12.webp" alt="Creamy Ever After gift package 12" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 12</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">12</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="12" data-gift-src="assets/images/gift-gallery/gift-13.webp" aria-label="Open gift gallery photo 13">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-13.webp" alt="Creamy Ever After gift package 13" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 13</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">13</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="13" data-gift-src="assets/images/gift-gallery/gift-14.webp" aria-label="Open gift gallery photo 14">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-14.webp" alt="Creamy Ever After gift package 14" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 14</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">14</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="14" data-gift-src="assets/images/gift-gallery/gift-15.webp" aria-label="Open gift gallery photo 15">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-15.webp" alt="Creamy Ever After gift package 15" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 15</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">15</span>
+          </span>
+        </button>
+        <button class="gift-package-card gift-gallery-tile" type="button" data-gift-index="15" data-gift-src="assets/images/gift-gallery/gift-16.webp" aria-label="Open gift gallery photo 16">
+          <span class="gift-package-photo">
+            <img class="gift-gallery-photo" src="assets/images/gift-gallery/gift-16.webp" alt="Creamy Ever After gift package 16" loading="lazy" decoding="async" />
+            <span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>PHOTO 16</span><small>Gift gallery image</small></span>
+            <span class="gift-card-corner" aria-hidden="true"><i data-lucide="expand"></i></span>
+            <span class="gift-photo-number">16</span>
+          </span>
+        </button>
+      </div>
+      <div class="gift-lightbox" id="gift-lightbox" hidden role="dialog" aria-modal="true" aria-label="Gift gallery image viewer">
+        <button class="gift-lightbox-close" type="button" aria-label="Close image viewer"><i data-lucide="x"></i></button>
+        <button class="gift-lightbox-nav gift-lightbox-prev" type="button" aria-label="Previous photo"><i data-lucide="chevron-left"></i></button>
+        <figure class="gift-lightbox-figure">
+          <img id="gift-lightbox-image" src="" alt="Creamy Ever After gift package preview" />
+          <figcaption id="gift-lightbox-caption">Gift photo 01 of 16</figcaption>
+        </figure>
+        <button class="gift-lightbox-nav gift-lightbox-next" type="button" aria-label="Next photo"><i data-lucide="chevron-right"></i></button>
       </div>
       <div class="gift-package-process">
         <div><span>01</span><strong>Choose your package</strong><p>Explore the gallery and share the style you like.</p></div>
@@ -953,6 +1118,53 @@
 
 
 
+
+    // Gift gallery image loading and accessible lightbox navigation.
+    const giftTiles = [...document.querySelectorAll('#gift-package-gallery .gift-gallery-tile')];
+    const giftLightbox = document.getElementById('gift-lightbox');
+    const giftLightboxImage = document.getElementById('gift-lightbox-image');
+    const giftLightboxCaption = document.getElementById('gift-lightbox-caption');
+    let activeGiftIndex = 0;
+    let giftLightboxOpener = null;
+    function showGiftPhoto(index) {
+      activeGiftIndex = (index + giftTiles.length) % giftTiles.length;
+      const tile = giftTiles[activeGiftIndex];
+      giftLightboxImage.src = tile.dataset.giftSrc;
+      giftLightboxCaption.textContent = 'Gift photo ' + String(activeGiftIndex + 1).padStart(2,'0') + ' of ' + giftTiles.length;
+    }
+    function closeGiftLightbox() {
+      if (!giftLightbox || giftLightbox.hidden) return;
+      giftLightbox.hidden = true;
+      document.body.style.overflow = '';
+      giftLightboxImage.removeAttribute('src');
+      giftLightboxOpener?.focus();
+    }
+    giftTiles.forEach((tile,index) => {
+      const photo = tile.querySelector('.gift-gallery-photo');
+      const placeholder = tile.querySelector('.gift-photo-placeholder');
+      const loaded = () => { photo.classList.add('is-loaded'); placeholder.hidden = true; };
+      const failed = () => { photo.classList.remove('is-loaded'); placeholder.hidden = false; };
+      photo.addEventListener('load',loaded);
+      photo.addEventListener('error',failed);
+      if (photo.complete && photo.naturalWidth > 0) loaded();
+      tile.addEventListener('click',() => {
+        giftLightboxOpener = tile;
+        giftLightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        showGiftPhoto(index);
+        giftLightbox.querySelector('.gift-lightbox-close').focus();
+      });
+    });
+    giftLightbox?.querySelector('.gift-lightbox-close').addEventListener('click',closeGiftLightbox);
+    giftLightbox?.querySelector('.gift-lightbox-prev').addEventListener('click',() => showGiftPhoto(activeGiftIndex - 1));
+    giftLightbox?.querySelector('.gift-lightbox-next').addEventListener('click',() => showGiftPhoto(activeGiftIndex + 1));
+    giftLightbox?.addEventListener('click',event => { if (event.target === giftLightbox) closeGiftLightbox(); });
+    document.addEventListener('keydown',event => {
+      if (!giftLightbox || giftLightbox.hidden) return;
+      if (event.key === 'Escape') closeGiftLightbox();
+      if (event.key === 'ArrowLeft') showGiftPhoto(activeGiftIndex - 1);
+      if (event.key === 'ArrowRight') showGiftPhoto(activeGiftIndex + 1);
+    });
 
     // Scroll-led reveal: gentle, staggered entrances for sections, cards and footer columns.
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
