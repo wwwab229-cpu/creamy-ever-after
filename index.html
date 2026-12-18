@@ -391,14 +391,40 @@
     .floating-card.scroll-motion{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.25,1),box-shadow .38s ease}
     @media(prefers-reduced-motion:reduce){.scroll-motion,.floating-card.scroll-motion{transition:none!important;will-change:auto}html.scroll-motion-ready .scroll-motion:not(.scroll-motion-visible){opacity:1!important;transform:none!important}}
 
-    /* Gift package gallery and social discovery — assets are intentionally pending. */
-    .gift-package-card{min-width:0;overflow:hidden;border:1px solid #E7DCCF;border-radius:18px;background:rgba(255,255,255,.72);box-shadow:0 7px 20px rgba(61,36,25,.045)}
-    .gift-package-photo{aspect-ratio:4/4.6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:linear-gradient(145deg,#F7F1E9,#EEE5DA);color:#806C5E;text-align:center}
-    .gift-package-photo svg{width:28px;height:28px;opacity:.65}
-    .gift-package-photo span{font-size:10px;font-weight:700;letter-spacing:.04em}
-    .gift-package-number{display:block;color:#A45B35;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    .gift-package-card h3,.social-update-card h3{margin-top:7px;color:#38251F;font-size:clamp(13px,1.6vw,16px);font-weight:800;line-height:1.3}
-    .gift-package-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px;border:1px solid #E7DCCF;border-radius:18px;background:#FBF8F3}
+    /* Gift gallery: a more celebratory editorial treatment, retaining the site's cream and plum identity. */
+    #gift-package-gallery{position:relative;isolation:isolate;padding:clamp(18px,3vw,34px);border:1px solid #E8D9CF;border-radius:30px;background:radial-gradient(ellipse at 8% 0%,rgba(245,215,211,.58),transparent 42%),radial-gradient(ellipse at 100% 95%,rgba(232,220,242,.58),transparent 38%),linear-gradient(145deg,#FFFCF8 0%,#F8F0EA 55%,#FCF8F2 100%);box-shadow:0 18px 50px rgba(61,36,25,.07);overflow:hidden}
+    #gift-package-gallery:before{content:"";position:absolute;inset:9px;border:1px solid rgba(183,139,126,.22);border-radius:23px;pointer-events:none;z-index:-1}
+    .gift-gallery-heading{position:relative}
+    .gift-gallery-kicker{display:inline-flex;align-items:center;gap:7px;color:#A45B55;font-size:9px;font-weight:900;letter-spacing:.15em}
+    .gift-gallery-kicker svg{width:14px;height:14px}
+    .gift-gallery-subtitle{margin-top:9px;color:#8D5A65;font-family:Georgia,serif;font-size:clamp(16px,2vw,21px);font-style:italic}
+    .gift-gallery-ribbon{display:flex;align-items:center;justify-content:center;gap:10px;margin:3px auto 0;padding:10px 16px;width:max-content;max-width:100%;border-radius:999px;background:#F0E2E4;color:#8C5966;font-size:9px;font-weight:900;letter-spacing:.16em;text-align:center}
+    .gift-gallery-ribbon svg{width:15px;height:15px}
+    .gift-package-card{position:relative;min-width:0;overflow:hidden;border:1px solid #E8D8D1;border-radius:20px;background:#FFFEFC;box-shadow:0 8px 22px rgba(78,47,42,.07);transition:transform .25s ease,box-shadow .25s ease}
+    .gift-package-card:hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(78,47,42,.13)}
+    .gift-package-photo{position:relative;aspect-ratio:4/4.6;display:flex;align-items:center;justify-content:center;padding:14px;background:linear-gradient(145deg,#F5E7E3,#F2EAF2 58%,#F8F0E5);color:#986C70;text-align:center;overflow:hidden}
+    .gift-package-photo:before,.gift-package-photo:after{content:"";position:absolute;pointer-events:none}
+    .gift-package-photo:before{width:42px;height:150%;top:-20%;left:calc(50% - 21px);background:rgba(255,255,255,.28);transform:rotate(28deg)}
+    .gift-package-photo:after{inset:9px;border:1px solid rgba(255,255,255,.68);border-radius:13px}
+    .gift-photo-placeholder{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px;border:1px dashed rgba(140,89,102,.32);border-radius:14px;background:rgba(255,255,255,.43)}
+    .gift-photo-placeholder svg{width:27px;height:27px;opacity:.7}
+    .gift-photo-placeholder span{font-size:9px;font-weight:900;letter-spacing:.13em}
+    .gift-card-corner{position:absolute;right:14px;top:14px;z-index:2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.84);color:#A45B55;box-shadow:0 3px 10px rgba(61,36,25,.08)}
+    .gift-card-corner svg{width:15px;height:15px}
+    .gift-card-copy{padding:15px 15px 17px}
+    .gift-package-number{display:block;color:#A45B55;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    .gift-package-card h3,.social-update-card h3{margin-top:8px;color:#38251F;font-size:clamp(13px,1.6vw,16px);font-weight:800;line-height:1.3}
+    .gift-card-copy p{margin-top:5px;color:#806C65;font-size:10px;line-height:1.55}
+    .gift-gallery-order-panel{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:clamp(18px,3vw,26px);border:1px solid rgba(255,255,255,.22);border-radius:22px;background:linear-gradient(115deg,#4B2E3E,#76506D 58%,#8B627A);color:#FFFCF8;box-shadow:0 12px 26px rgba(75,46,62,.18)}
+    .gift-order-copy{max-width:570px}
+    .gift-order-eyebrow{color:#F4D8C8;font-size:8px;font-weight:900;letter-spacing:.18em}
+    .gift-order-copy h3{margin-top:7px;font-family:Georgia,serif;font-size:clamp(19px,2.5vw,27px);line-height:1.2}
+    .gift-order-copy p{margin-top:7px;color:rgba(255,252,248,.8);font-size:11px;line-height:1.65}
+    .gift-whatsapp-order{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:9px;padding:14px 18px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:#25D366;color:#123D27;font-size:10px;font-weight:900;letter-spacing:.07em;box-shadow:0 5px 0 rgba(0,0,0,.12);transition:transform .18s ease,filter .18s ease}
+    .gift-whatsapp-order:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .gift-whatsapp-order>svg{width:17px;height:17px}
+    .gift-whatsapp-order .gift-order-arrow{width:13px;height:13px}
+    .gift-package-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px;border:1px solid #E7DCCF;border-radius:18px;background:rgba(255,255,255,.66)}
     .gift-package-process>div{min-width:0}
     .gift-package-process>div>span{display:block;color:#7650A8;font-family:Anton,Impact,sans-serif;font-size:27px;line-height:1}
     .gift-package-process strong{display:block;margin-top:9px;color:#38251F;font-size:11px;font-weight:800}
@@ -409,7 +435,7 @@
     .social-update-icon.instagram{background:linear-gradient(135deg,#F7B64A,#E1306C 58%,#833AB4)}
     .social-update-icon.facebook{background:#1877F2}
     .social-link-pending{display:block;margin-top:12px;color:#8B7869;font-size:9px;font-weight:700;letter-spacing:.04em}
-    @media(max-width:640px){.gift-package-process{grid-template-columns:1fr;gap:15px;padding:16px}.gift-package-process>div{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start}.gift-package-process>div>span{grid-row:span 2}.gift-package-process strong{margin-top:0}.gift-package-process p{margin-top:3px}.social-update-card{gap:11px;padding:14px}.gift-package-photo{aspect-ratio:4/4.8}.social-link-pending{font-size:8px}}
+    @media(max-width:640px){#gift-package-gallery{padding:17px;border-radius:23px}#gift-package-gallery:before{inset:6px;border-radius:17px}.gift-gallery-ribbon{font-size:7px;letter-spacing:.1em;padding:9px 11px}.gift-package-photo{aspect-ratio:4/4.8}.gift-card-copy{padding:11px 10px 13px}.gift-card-copy p{font-size:9px}.gift-gallery-order-panel{align-items:stretch;flex-direction:column;gap:15px}.gift-whatsapp-order{width:100%}.gift-package-process{grid-template-columns:1fr;gap:15px;padding:16px}.gift-package-process>div{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start}.gift-package-process>div>span{grid-row:span 2}.gift-package-process strong{margin-top:0}.gift-package-process p{margin-top:3px}.social-update-card{gap:11px;padding:14px}.social-link-pending{font-size:8px}}
   </style>
 
   <script type="application/ld+json">
@@ -654,24 +680,30 @@
 
     <section id="gift-package-gallery" class="space-y-6 reveal" aria-labelledby="gift-package-gallery-title">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-[.2em] text-tangerine-600">CURATED WITH CARE</span>
-          <h2 id="gift-package-gallery-title" class="font-display text-4xl sm:text-5xl uppercase leading-none mt-2">GIFT PACKAGES<span class="text-[#7650A8]">.</span></h2>
+        <div class="gift-gallery-heading">
+          <span class="gift-gallery-kicker"><i data-lucide="sparkles" aria-hidden="true"></i> THOUGHTFUL GIFTS, BEAUTIFULLY PRESENTED</span>
+          <h2 id="gift-package-gallery-title" class="font-display text-4xl sm:text-5xl uppercase leading-none mt-3">THE GIFT EDIT<span class="text-[#7650A8]">.</span></h2>
+          <p class="gift-gallery-subtitle">A little box of happiness, made personal.</p>
         </div>
-        <p class="max-w-md text-sm leading-relaxed text-espresso-800/75">Ready-to-gift packages, thoughtfully prepared around your requirements. Choose a style, request your additions and let us take care of the presentation.</p>
+        <p class="max-w-md text-sm leading-relaxed text-espresso-800/75">Explore our gift-package ideas. Tell us what you have in mind, choose your additions and we’ll prepare a beautifully presented gift, ready for delivery.</p>
       </div>
+      <div class="gift-gallery-ribbon"><i data-lucide="gift" aria-hidden="true"></i><span>MADE TO MAKE SOMEONE SMILE</span><i data-lucide="heart" aria-hidden="true"></i></div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Gift package photo gallery">
-        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Gift package photo to be added"><i data-lucide="image-plus" aria-hidden="true"></i><span>Package photo will be added</span></div><div class="p-4"><span class="gift-package-number">PACKAGE 01</span><h3>Celebration Gifts</h3></div></article>
-        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Gift package photo to be added"><i data-lucide="image-plus" aria-hidden="true"></i><span>Package photo will be added</span></div><div class="p-4"><span class="gift-package-number">PACKAGE 02</span><h3>Personalized Packages</h3></div></article>
-        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Gift package photo to be added"><i data-lucide="image-plus" aria-hidden="true"></i><span>Package photo will be added</span></div><div class="p-4"><span class="gift-package-number">PACKAGE 03</span><h3>Sweet Gift Boxes</h3></div></article>
-        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Gift package photo to be added"><i data-lucide="image-plus" aria-hidden="true"></i><span>Package photo will be added</span></div><div class="p-4"><span class="gift-package-number">PACKAGE 04</span><h3>Made-to-Order Gifts</h3></div></article>
+        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Celebration gift package photo to be added"><span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>YOUR GIFT PHOTO</span></span><span class="gift-card-corner"><i data-lucide="sparkles"></i></span></div><div class="gift-card-copy"><span class="gift-package-number">01 / FOR THE BIG MOMENTS</span><h3>Celebration Gifts</h3><p>Thoughtful surprises for special days.</p></div></article>
+        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Personalized gift package photo to be added"><span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>YOUR GIFT PHOTO</span></span><span class="gift-card-corner"><i data-lucide="heart"></i></span></div><div class="gift-card-copy"><span class="gift-package-number">02 / MADE PERSONAL</span><h3>Personalized Packages</h3><p>Your choices, beautifully brought together.</p></div></article>
+        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Sweet gift box photo to be added"><span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>YOUR GIFT PHOTO</span></span><span class="gift-card-corner"><i data-lucide="cake-slice"></i></span></div><div class="gift-card-copy"><span class="gift-package-number">03 / A SWEET SURPRISE</span><h3>Sweet Gift Boxes</h3><p>A lovely mix of treats and little delights.</p></div></article>
+        <article class="gift-package-card"><div class="gift-package-photo" role="img" aria-label="Custom made gift package photo to be added"><span class="gift-photo-placeholder"><i data-lucide="image-plus" aria-hidden="true"></i><span>YOUR GIFT PHOTO</span></span><span class="gift-card-corner"><i data-lucide="package"></i></span></div><div class="gift-card-copy"><span class="gift-package-number">04 / YOUR WAY</span><h3>Made-to-Order Gifts</h3><p>Built around the details you choose.</p></div></article>
       </div>
       <div class="gift-package-process">
         <div><span>01</span><strong>Choose your package</strong><p>Explore the gallery and share the style you like.</p></div>
         <div><span>02</span><strong>Make it personal</strong><p>Tell us what you would like to add or customize.</p></div>
         <div><span>03</span><strong>Confirm & receive</strong><p>Confirm the package details and payment; we prepare it and arrange delivery.</p></div>
       </div>
-      <div class="text-center pt-1"><a href="#contact" class="pill-btn inline-flex items-center gap-2 rounded-full bg-sunshine-400 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-espresso-900">Enquire about a gift package <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></div>
+      <div class="gift-gallery-order-panel">
+        <div class="gift-order-copy"><span class="gift-order-eyebrow">YOUR IDEA. OUR LITTLE MAGIC.</span><h3>Ready to create a gift that feels personal?</h3><p>Tell us the occasion, your preferred items and any special additions. We’ll discuss the package, confirm the payment and arrange delivery.</p></div>
+        <a class="gift-whatsapp-order" href="https://wa.me/923452369709?text=Hello%20Creamy%20Ever%20After!%20I%27d%20like%20to%20order%20a%20custom%20gift%20package.%20Please%20share%20the%20available%20options." target="_blank" rel="noopener noreferrer" aria-label="Order a gift package on WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i><span>ORDER ON WHATSAPP</span><i data-lucide="arrow-up-right" class="gift-order-arrow" aria-hidden="true"></i></a>
+      </div>
+      <div class="text-center pt-1"><a href="#contact" class="pill-btn inline-flex items-center gap-2 rounded-full bg-sunshine-400 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-espresso-900">More about your gift <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></div>
     </section>
 
     <section id="moments" class="space-y-6 reveal" aria-labelledby="moments-title">
