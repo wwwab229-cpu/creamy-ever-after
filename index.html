@@ -487,6 +487,56 @@
     .social-update-icon.facebook{background:#1877F2}
     .social-link-pending{display:block;margin-top:12px;color:#8B7869;font-size:9px;font-weight:700;letter-spacing:.04em}
     @media(max-width:640px){#gift-package-gallery{padding:17px;border-radius:23px}#gift-package-gallery:before{inset:6px;border-radius:17px}.gift-gallery-ribbon{font-size:7px;letter-spacing:.1em;padding:9px 11px}.gift-package-photo{aspect-ratio:4/4.8}.gift-card-copy{padding:11px 10px 13px}.gift-card-copy p{font-size:9px}.gift-gallery-order-panel{align-items:stretch;flex-direction:column;gap:15px}.gift-whatsapp-order{width:100%}.gift-package-process{grid-template-columns:1fr;gap:15px;padding:16px}.gift-package-process>div{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start}.gift-package-process>div>span{grid-row:span 2}.gift-package-process strong{margin-top:0}.gift-package-process p{margin-top:3px}.social-update-card{gap:11px;padding:14px}.social-link-pending{font-size:8px}}
+
+
+    /* Creamy Ever After motion system: refined pointer feedback, soft shine and gentle gallery choreography. */
+    @media (hover:hover) and (pointer:fine) {
+      main a, footer a, button, [role="button"] { cursor:pointer; }
+      main a:not(.pill-btn), footer nav a, footer > div > div a { transition:color .22s ease,transform .24s cubic-bezier(.2,.7,.25,1),text-shadow .24s ease; }
+      main a:not(.pill-btn):hover, footer nav a:hover { transform:translateX(3px); text-shadow:0 3px 12px rgba(118,80,168,.16); }
+      button, .pill-btn { transition:transform .24s cubic-bezier(.2,.7,.25,1),box-shadow .24s ease,filter .24s ease; }
+      button:hover, .pill-btn:hover { filter:saturate(1.08); }
+      main section article, .social-update-card, .moment-card, .floating-card, #gift-package-gallery .gift-gallery-tile {
+        transition:transform .32s cubic-bezier(.2,.7,.25,1),box-shadow .32s ease,border-color .25s ease;
+      }
+      main section article:hover, .social-update-card:hover, .moment-card:hover {
+        transform:translateY(-5px);
+        box-shadow:0 16px 32px rgba(61,36,25,.11),0 3px 9px rgba(118,80,168,.06);
+      }
+      main section article img, .social-update-card img { transition:transform .65s cubic-bezier(.2,.7,.25,1),filter .35s ease; }
+      main section article:hover img, .social-update-card:hover img { transform:scale(1.035); }
+      .moment-art svg { transform-origin:50% 70%; }
+      .group:hover .moment-art svg { transform:translateY(-5px) rotate(-2deg) scale(1.08); }
+      #gift-package-gallery .gift-gallery-tile { position:relative; }
+      #gift-package-gallery .gift-gallery-tile:before {
+        content:"";position:absolute;z-index:5;inset:0;pointer-events:none;opacity:0;
+        background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.42) 48%,transparent 68%);
+        transform:translateX(-120%);transition:transform .75s cubic-bezier(.2,.7,.25,1),opacity .25s ease;
+      }
+      #gift-package-gallery .gift-gallery-tile:hover:before { opacity:1;transform:translateX(120%); }
+      #gift-package-gallery .gift-gallery-tile:hover .gift-photo-number { transform:translateY(-2px); }
+      #gift-package-gallery .gift-photo-number { transition:transform .25s ease; }
+      .hero-bakery-tag, .hero-lava-badge { transition:transform .3s ease,box-shadow .3s ease; }
+      .hero-bakery-tag:hover { transform:translateY(-3px) rotate(-1deg);box-shadow:0 13px 26px rgba(61,36,25,.15); }
+      .hero-lava-badge:hover { transform:translateY(-2px) scale(1.015);box-shadow:0 12px 26px rgba(42,18,11,.23); }
+    }
+    #gift-package-gallery .gift-gallery-tile.gallery-enter {
+      animation:gift-polaroid-arrive .72s cubic-bezier(.18,.72,.25,1) both;
+      animation-delay:var(--gift-stagger,0ms);
+    }
+    @keyframes gift-polaroid-arrive {
+      0% { opacity:0;transform:translate3d(0,24px,0) rotate(calc(var(--polaroid-tilt,0deg) * 2)) scale(.94); }
+      65% { opacity:1;transform:translate3d(0,-4px,0) rotate(calc(var(--polaroid-tilt,0deg) * .5)) scale(1.012); }
+      100% { opacity:1;transform:rotate(var(--polaroid-tilt,0deg)) scale(1); }
+    }
+    #gift-package-gallery .gift-gallery-photo { will-change:transform; }
+    #gift-lightbox:not([hidden]) .gift-lightbox-figure img { animation:gift-lightbox-reveal .42s cubic-bezier(.2,.7,.25,1) both; }
+    @keyframes gift-lightbox-reveal { from{opacity:0;transform:scale(.965)} to{opacity:1;transform:scale(1)} }
+    @media(prefers-reduced-motion:reduce) {
+      #gift-package-gallery .gift-gallery-tile.gallery-enter,#gift-lightbox:not([hidden]) .gift-lightbox-figure img { animation:none!important; }
+      main a,footer a,button,[role="button"],main section article,.social-update-card,.moment-card,.floating-card { transition:none!important; }
+    }
+
   </style>
 
   <script type="application/ld+json">
@@ -1199,6 +1249,46 @@
       if (event.key === 'ArrowLeft') showGiftPhoto(activeGiftIndex - 1);
       if (event.key === 'ArrowRight') showGiftPhoto(activeGiftIndex + 1);
     });
+
+    // Gift Polaroid entrance choreography: animate visible photos on first view and newly expanded rows.
+    const giftSection = document.getElementById('gift-package-gallery');
+    const giftMotionTiles = [...document.querySelectorAll('#gift-package-gallery .gift-gallery-tile')];
+    let giftEntrancePlayed = false;
+    function animateVisibleGiftTiles() {
+      giftMotionTiles.forEach((tile,index) => {
+        if (tile.getClientRects().length && !tile.classList.contains('gallery-enter')) {
+          tile.style.setProperty('--gift-stagger', (index % 4) * 85 + 'ms');
+          tile.classList.add('gallery-enter');
+          tile.addEventListener('animationend', () => tile.classList.remove('gallery-enter'), {once:true});
+        }
+      });
+    }
+    if (giftSection && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const giftEntranceObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          if (!giftEntrancePlayed) { giftEntrancePlayed = true; animateVisibleGiftTiles(); }
+          giftEntranceObserver.disconnect();
+        }
+      }, {threshold:0.12});
+      giftEntranceObserver.observe(giftSection);
+    } else {
+      giftEntrancePlayed = true;
+    }
+    giftGalleryExpand?.addEventListener('click', () => {
+      window.requestAnimationFrame(() => animateVisibleGiftTiles());
+    });
+
+    // Global pointer-reactive micro-interactions: a soft cursor-following highlight on premium cards.
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const pointerTargets = document.querySelectorAll('#gift-package-gallery .gift-gallery-tile, .floating-card, main section article, .social-update-card, .moment-card');
+      pointerTargets.forEach(target => {
+        target.addEventListener('pointermove', event => {
+          const rect = target.getBoundingClientRect();
+          target.style.setProperty('--pointer-x', ((event.clientX - rect.left) / rect.width * 100) + '%');
+          target.style.setProperty('--pointer-y', ((event.clientY - rect.top) / rect.height * 100) + '%');
+        }, {passive:true});
+      });
+    }
 
     // Scroll-led reveal: gentle, staggered entrances for sections, cards and footer columns.
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
