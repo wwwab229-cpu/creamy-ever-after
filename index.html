@@ -500,6 +500,22 @@
     .social-pill-copy>span{font-size:10px;font-weight:800}
     .social-pill-copy>strong{overflow:hidden;color:#8B7869;font-size:8px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
     .social-pill-arrow{flex:0 0 auto;margin-left:auto;color:#A45B55;font-size:12px}
+    /* Subtle highlight treatment for the Instagram and Facebook profile links. */
+    .social-pill{position:relative;isolation:isolate;overflow:hidden;border-color:#E8D9C7;box-shadow:0 4px 12px rgba(91,57,35,.07),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s ease}
+    .social-pill:before{content:"";position:absolute;z-index:0;top:-35%;bottom:-35%;left:-65%;width:48%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),transparent);opacity:0;pointer-events:none}
+    .social-pill>*{position:relative;z-index:1}
+    .social-pill-instagram{background:linear-gradient(115deg,rgba(255,255,255,.98),rgba(255,247,241,.96))}
+    .social-pill-facebook{background:linear-gradient(115deg,rgba(255,255,255,.98),rgba(243,248,255,.96))}
+    @media(hover:hover) and (pointer:fine){
+      .social-pill:hover{transform:translateY(-3px);border-color:#D8BFA5;box-shadow:0 10px 22px rgba(91,57,35,.13),0 0 0 3px rgba(226,190,148,.16),inset 0 1px 0 rgba(255,255,255,.95)}
+      .social-pill:hover:before{opacity:1;animation:socialPillShine .8s ease forwards}
+      .social-pill:hover>i{transform:scale(1.1) rotate(-5deg);box-shadow:0 3px 9px rgba(50,35,25,.2)}
+    }
+    .social-pill>i{transition:transform .25s ease,box-shadow .25s ease}
+    .social-pill:focus-visible{outline:3px solid rgba(196,143,91,.55);outline-offset:3px;box-shadow:0 0 0 5px rgba(226,190,148,.16)}
+    .social-pill:active{transform:scale(.985)}
+    @keyframes socialPillShine{from{left:-65%}to{left:125%}}
+    @media(prefers-reduced-motion:reduce){.social-pill,.social-pill>i{transition:none}.social-pill:hover:before{animation:none}}
     @media(max-width:640px){.social-pill-bar{gap:7px}.social-pill{gap:6px;padding:7px 8px}.social-pill>i{width:25px;height:25px;flex-basis:25px;font-size:13px}.social-pill-copy>span{font-size:9px}.social-pill-copy>strong{font-size:7px}.social-pill-arrow{display:none}}
 
     @media(max-width:640px){#gift-package-gallery{padding:17px;border-radius:23px}#gift-package-gallery:before{inset:6px;border-radius:17px}.gift-gallery-ribbon{font-size:7px;letter-spacing:.1em;padding:9px 11px}.gift-package-photo{aspect-ratio:4/4.8}.gift-card-copy{padding:11px 10px 13px}.gift-card-copy p{font-size:9px}.gift-gallery-order-panel{align-items:stretch;flex-direction:column;gap:15px}.gift-whatsapp-order{width:100%}.gift-package-process{grid-template-columns:1fr;gap:15px;padding:16px}.gift-package-process>div{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start}.gift-package-process>div>span{grid-row:span 2}.gift-package-process strong{margin-top:0}.gift-package-process p{margin-top:3px}.social-update-card{gap:11px;padding:14px}.social-link-pending{font-size:8px}}
