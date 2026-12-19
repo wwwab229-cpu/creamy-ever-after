@@ -486,17 +486,17 @@
     .social-update-icon.instagram{background:linear-gradient(135deg,#F7B64A,#E1306C 58%,#833AB4)}
     .social-update-icon.facebook{background:#1877F2}
     .social-link-pending{display:block;margin-top:12px;color:#8B7869;font-size:9px;font-weight:700;letter-spacing:.04em}
-    .social-pill-bar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 2px 7px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.social-pill-bar::-webkit-scrollbar{display:none}
-    .social-pill{display:inline-flex;flex:0 0 auto;white-space:nowrap;min-width:0;align-items:center;gap:9px;padding:9px 15px 9px 10px;border:1px solid #E7DCCF;border-radius:999px;background:rgba(255,255,255,.78);color:#493329;text-decoration:none;box-shadow:0 3px 10px rgba(61,36,25,.045);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+    .social-pill-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;width:100%;max-width:100%;padding:2px 0 7px}
+    .social-pill{display:flex;box-sizing:border-box;width:100%;min-width:0;align-items:center;gap:8px;padding:9px 11px;border:1px solid #E7DCCF;border-radius:999px;background:rgba(255,255,255,.78);color:#493329;text-decoration:none;box-shadow:0 3px 10px rgba(61,36,25,.045);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
     .social-pill:hover{transform:translateY(-2px);border-color:#D7C5B1;box-shadow:0 7px 16px rgba(61,36,25,.09)}
-    .social-pill>i{display:grid;width:29px;height:29px;flex:0 0 29px;place-items:center;border-radius:50%;color:#fff}
-    .social-pill>i{font-size:15px;line-height:1}
+    .social-pill>i{display:grid;width:29px;height:29px;flex:0 0 29px;place-items:center;border-radius:50%;color:#fff;font-size:15px;line-height:1}
     .social-pill-instagram>i{background:linear-gradient(135deg,#F7B64A,#E1306C 58%,#833AB4)}
     .social-pill-facebook>i{background:#1877F2}
-    .social-pill>span:not(.social-pill-arrow){font-size:10px;font-weight:800}
-    .social-pill>strong{color:#8B7869;font-size:9px;font-weight:600}
-    .social-pill-arrow{margin-left:2px;color:#A45B55;font-size:12px}
-    @media(max-width:640px){.social-pill-bar{gap:8px}.social-pill{gap:7px;padding:7px 11px 7px 8px}.social-pill>i{width:27px;height:27px;flex-basis:27px}.social-pill>span:not(.social-pill-arrow){font-size:9px}.social-pill>strong{font-size:8px}}
+    .social-pill-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:2px;line-height:1.2}
+    .social-pill-copy>span{font-size:10px;font-weight:800}
+    .social-pill-copy>strong{overflow:hidden;color:#8B7869;font-size:8px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+    .social-pill-arrow{flex:0 0 auto;margin-left:auto;color:#A45B55;font-size:12px}
+    @media(max-width:640px){.social-pill-bar{gap:7px}.social-pill{gap:6px;padding:7px 8px}.social-pill>i{width:25px;height:25px;flex-basis:25px;font-size:13px}.social-pill-copy>span{font-size:9px}.social-pill-copy>strong{font-size:7px}.social-pill-arrow{display:none}}
 
     @media(max-width:640px){#gift-package-gallery{padding:17px;border-radius:23px}#gift-package-gallery:before{inset:6px;border-radius:17px}.gift-gallery-ribbon{font-size:7px;letter-spacing:.1em;padding:9px 11px}.gift-package-photo{aspect-ratio:4/4.8}.gift-card-copy{padding:11px 10px 13px}.gift-card-copy p{font-size:9px}.gift-gallery-order-panel{align-items:stretch;flex-direction:column;gap:15px}.gift-whatsapp-order{width:100%}.gift-package-process{grid-template-columns:1fr;gap:15px;padding:16px}.gift-package-process>div{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start}.gift-package-process>div>span{grid-row:span 2}.gift-package-process strong{margin-top:0}.gift-package-process p{margin-top:3px}.social-update-card{gap:11px;padding:14px}.social-link-pending{font-size:8px}}
 
@@ -784,10 +784,10 @@
       </div>
       <div class="social-pill-bar" aria-label="Creamy Ever After social media profiles">
         <a class="social-pill social-pill-instagram" href="https://www.instagram.com/creamy_everafter/" target="_blank" rel="noopener noreferrer" aria-label="Open Creamy Ever After Instagram profile">
-          <i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span><strong>@creamy_everafter</strong><span class="social-pill-arrow" aria-hidden="true">↗</span>
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="social-pill-copy"><span>Instagram</span><strong>@creamy_everafter</strong></span><span class="social-pill-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="social-pill social-pill-facebook" href="https://www.facebook.com/creamyeverafter/" target="_blank" rel="noopener noreferrer" aria-label="Open Creamy Ever After Facebook page">
-          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span><strong>Creamy Ever After</strong><span class="social-pill-arrow" aria-hidden="true">↗</span>
+          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span class="social-pill-copy"><span>Facebook</span><strong>Creamy Ever After</strong></span><span class="social-pill-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
